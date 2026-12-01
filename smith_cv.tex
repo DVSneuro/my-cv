@@ -14,6 +14,7 @@
 
 %!TEX TS-program = xelatex
 %!TEX encoding = UTF-8 Unicode
+% Build with XeLaTeX.
 
 \documentclass[11pt, letterpaper]{article}
 \usepackage{xunicode,fontspec,xltxtra} 
@@ -23,6 +24,7 @@
 \usepackage{geometry} 
 \geometry{letterpaper, textwidth=5.5in, textheight=8.5in, marginparsep=7pt, marginparwidth=.6in}
 \setlength\parindent{0in}
+\setlength{\emergencystretch}{2em}
 
 % FONTS
 \usepackage[usenames,dvipsnames]{color}
@@ -87,7 +89,8 @@
 	pdfauthor={David V. Smith},
 	pdfproducer={http://nitens.org/taraborelli/cvtex}
 ]{hyperref}  
-\hypersetup{linkcolor=blue,citecolor=blue,filecolor=blue,urlcolor=blue} 
+\hypersetup{linkcolor=blue,citecolor=blue,filecolor=blue,urlcolor=blue,
+  pdfcreationdate={D:20260831093737-04'00'}} 
 
 
 % IMPORT OTHER PACKAGES, INCLUDING PYTHONTEX
@@ -110,9 +113,7 @@
 
 % --- Fix Academicons glyphs missing under XeLaTeX (forces the TTF)
 % Locate the installed font with: kpsewhich academicons.ttf
-\newfontfamily{\AIcons}{academicons.ttf}[
-  Path=/usr/local/texlive/2025/texmf-dist/fonts/truetype/public/academicons/,
-]
+\newfontfamily{\AIcons}{academicons.ttf}
 
 % Patch the 5 icons you use in the header
 \renewcommand{\aiGoogleScholar}{{\AIcons\symbol{"E9D4}}}
@@ -133,7 +134,10 @@
 \usepackage{fancyhdr}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\rhead{\today}
+\newcommand{\cvdate}{December 1, 2026}
+\rhead{\cvdate}
+
+\addtolength{\textheight}{6pt}
 
 % START DOCUMENT
 \begin{document}
@@ -159,9 +163,13 @@ email: \href{mailto:david.v.smith@temple.edu}{david.v.smith@temple.edu} \> {\faI
 \section*{Professional Experience}
 \begin{hangparas}{.5in}{1}
 
+\years{2027} Visiting Professor (forthcoming), London School of Economics and Political Science.
+
+\years{2027} Visiting Professor (forthcoming), Rotterdam School of Management, Erasmus University Rotterdam.
+
 \years{2026-present} Director, Temple University Brain Research \& Imaging Center (TUBRIC).
 
-\years{2023-present} Associate Professor, Department of Psychology \& Neuroscience, Temple University.
+\years{2023-present} Associate Professor (with tenure), Department of Psychology \& Neuroscience, Temple University.
 
 \years{2023-2026} Associate Director, Temple University Brain Research \& Imaging Center (TUBRIC).
 
@@ -244,17 +252,19 @@ email: \href{mailto:david.v.smith@temple.edu}{david.v.smith@temple.edu} \> {\faI
 \subsection*{Pending}
 \begin{hangparas}{.5in}{1}
 
-\years{2027-2032} Environmental Pathways to Cognitive Decline and Financial Exploitation in Aging. (NIH R01-AG107421; *\$4,343,787). Principal Investigator, with Co-Is Giovannetti, Olson, and Mennis, and Fareri. [Submitted June 2026]
+\years{2027-2029} Cognitive and Behavioral Dynamics of Financial Vulnerability in Later Life. (NIH R21-AG111042; *\$435,875). Principal Investigator, with Co-Investigators Mennis and Helion.
 
-\years{2027-2029} Environmental and Neural Drivers of Internalizing and Externalizing Behaviors in Adolescents. (NIH R21-MH144522; *\$432,074). Principal Investigator, with MPI Mennis and Co-I Olino. [Submitted July 2026]
+\years{2027-2028} Shared Multinuclear MRI/MRS System for Human Brain Research. (NIH S10-OD045176; *\$396,630). Principal Investigator.
 
-\years{2026-2028} Modifiable and Nonmodifiable Risk Factors for Financial Exploitation and Subjective Cognitive Decline. (NIH R03-AG098465; *\$158,500). Principal Investigator, with Co-Is Mennis and Helion. [Submitted February 2025]
+\years{2027-2032} Environmental Pathways to Cognitive Decline and Financial Exploitation in Aging. (NIH R01-AG107421; *\$4,343,787). Principal Investigator, with Co-Is Giovannetti, Olson, Mennis, and Fareri.
 
-\years{2027-2031} Environmental Context and Neural Pathways in Adolescent Cannabis Use. (NIH R01-DA066736; *\$2,808,408). Principal Investigator, with MPI Mennis and Co-I Olino. [Submitted July 2026]
+\years{2027-2029} Environmental and Neural Drivers of Internalizing and Externalizing Behaviors in Adolescents. (NIH R21-MH144522; *\$432,073). Principal Investigator, with MPI Mennis and Co-I Olino.
 
-\years{2026-2031} Selective Neuromodulation of Corticostriatal Reward Circuits with tACS/tDCS. (NIH R01-DA067390; *\$4,561,353). Principal Investigator, with Co-Is Krekelberg, Alloy, and Olino. [Submitted February 2026]
+\years{2027-2031} Environmental Context and Neural Pathways in Adolescent Cannabis Use. (NIH R01-DA066736; *\$2,808,405). Principal Investigator, with MPI Mennis and Co-I Olino.
 
-\years{2026-2027} Modifiable Mechanisms of Problem Gambling: A Causal Test of Theta and Beta Contributions to Social Reward and Self-Control. (International Center for Responsible Gaming, Seed Grant; *\$50,000). Principal Investigator, with Cooper Sharp. [Submitted June 2026] \\
+\years{2026-2031} Selective Neuromodulation of Corticostriatal Reward Circuits with tACS/tDCS. (NIH R01-DA067390; *\$4,561,353). Principal Investigator, with Co-Is Krekelberg, Alloy, and Olino.
+
+\years{2026-2027} Modifiable Mechanisms of Problem Gambling: A Causal Test of Theta and Beta Contributions to Social Reward and Self-Control. (International Center for Responsible Gaming, Seed Grant; *\$50,000). Principal Investigator, with Cooper Sharp. \\
 
 \end{hangparas}
 
@@ -269,7 +279,7 @@ email: \href{mailto:david.v.smith@temple.edu}{david.v.smith@temple.edu} \> {\faI
 
 \years{2018-2019} Modulating Individual Differences in Reward Sensitivity with Transcranial Current Stimulation. (Targeted Small Grant Award from the Office of the Vice President for Research at Temple University; †\$10,000). Principal Investigator, with Co-I Reilly.
 
-\years{2017-2018} Social Reward and Aging: Identifying the Neural Underpinnings of Peer Influences. Pilot Grant from the Scientific Research Network on Decision Neuroscience \& Aging; †\$30,000). Principal Investigator, with Co-Is Fareri, Giovannetti, and Reeck. [Subaward of NIH R24-AG054355 (PI Samanez-Larkin)]
+\years{2017-2018} Social Reward and Aging: Identifying the Neural Underpinnings of Peer Influences. (Pilot Grant from the Scientific Research Network on Decision Neuroscience \& Aging; †\$30,000). Principal Investigator, with Co-Is Fareri, Giovannetti, and Reeck. [Subaward of NIH R24-AG054355 (PI Samanez-Larkin)]
 
 \years{2015-2016} Parsing Reward: Identifying Distinct Neural Pathways for Specific Reward Properties. (NIH F32-MH107175; †\$110,000). Principal Investigator.
 
@@ -285,6 +295,8 @@ email: \href{mailto:david.v.smith@temple.edu}{david.v.smith@temple.edu} \> {\faI
 \subsection*{Active}
 \begin{hangparas}{.5in}{1}
 
+\years{2026-2027} NeurodeskEDU: Scalable, Hands-On Training for Modern Neuroimaging Using ACCESS Resources. NSF ACCESS Discover Exchange SEE260001. Co-Investigator, with PI Haehn. In-kind computing and storage allocation, estimated value \$11,700.
+
 \years{2025-2026} Modulating reward-based learning in older adults using transcranial electrical stimulation. (Pilot Grant from the Scientific Research Network on Decision Neuroscience \& Aging; *\$24,000). Co-Investigator, with PI James Wyngaarden. [Subaward of NIH R24-AG076847 (PIs Seaman and Lighthall).]
 
 \years{2022-2027} The influence of mesolimbic-hippocampal interactions on episodic memory during active information seeking. (NIH R01-DA055259; *\$2,821,807). Co-Investigator, with PI Vishnu Murty (University of Oregon). \\
@@ -297,7 +309,7 @@ email: \href{mailto:david.v.smith@temple.edu}{david.v.smith@temple.edu} \> {\faI
 
 \years{2023-2028} Ultraprocessed food addiction, hunger, and the frontal pole/medial orbitofrontal cortex in young adults. (NIH R01; *\$3,691,273). Co-Investigator, with PI Eunice Chen (Temple University).
 
-\years{2023-2028} An inverse developmental gradient of cerebellar modulation of social behavior. (NIH R01 *\$2,555,330) Co-Investigator, with PI Ingrid Olson (Temple University). \\
+\years{2024-2029} An inverse developmental gradient of cerebellar modulation of social behavior. (NIH R01 *\$2,555,330) Co-Investigator, with PI Ingrid Olson (Temple University). \\
 
 
 \end{hangparas}
@@ -316,17 +328,23 @@ email: \href{mailto:david.v.smith@temple.edu}{david.v.smith@temple.edu} \> {\faI
 
 % PUBLICATIONS
 \section*{Bibliography}
-\aiGoogleScholar \hspace{.01cm} \href{https://scholar.google.com/citations?user=czV7OcQAAAAJ&hl=en}{scholar.google.com}: h-index: 34; i10-index: 59; total citations: 6554 \\ 
+\aiGoogleScholar \hspace{.01cm} \href{https://scholar.google.com/citations?user=czV7OcQAAAAJ&hl=en}{Google Scholar} \quad h-index 34 \quad i10-index 61 \quad 6,823 total citations \\ 
 \lbrack*co-first authors; †trainee under my supervision; \^{}co-senior authors] \\ 
 
 \textit{Where possible, I include links to \href{https://neurovault.org}{NeuroVault} maps, open materials, open data, and preregistrations.}
 
 
-\subsection*{Preprints Under Review}
+\subsection*{Selected Preprints and Submitted Manuscripts}
 
 \begin{hangparas}{.5in}{1}
 
-Kos MC†, Yang Y†, Helion C, \textbf{Smith DV}. Differences in Other-Directed Emotion Regulation Tracks Connectivity Between Amygdala and Prefrontal Regions During Fairness Decisions. Preprint available on \biorxiv{https://doi.org/10.64898/2026.05.14.724908}.
+Rodman K†, Stanley JM†, DiConza S, Gephart RS†, Sharp CJ†, Mennis J, Olson IR, Fareri DS, Giovannetti T, \textbf{Smith DV} (2026). Social reward processing and financial vulnerability in older adults vary with environmental stressors and social support. Preprint available on \biorxiv{https://doi.org/10.64898/2026.11.27.769758}.
+
+Sharp CJ†, Lakshmanan A†, Sakhiashvili M†, Newnam E, Mennis J, \textbf{Smith DV} (2026). Reward sensitivity is associated with gambling participation, and financial vulnerability with problem gambling in U.S. adults. Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/s2wd9_v1}.
+
+Stanley JM†, Sazhin D†, Helion C, Giovannetti T, Fareri D, \textbf{Smith DV} (2026). Associations between neural responses to social fairness and financial exploitation vulnerability vary with age and emotional intelligence. Preprint available on \biorxiv{https://doi.org/10.64898/2026.09.30.755119}.
+
+Kos MC†, Yang Y†, Helion C\^{}, \textbf{Smith DV}\^{}. Differences in Other-Directed Emotion Regulation Tracks Connectivity Between Amygdala and Prefrontal Regions During Fairness Decisions. Preprint available on \biorxiv{https://doi.org/10.64898/2026.05.14.724908}.
 
 \textbf{Smith DV}, Wyngaarden JB†, Weinstein SM, Illenberger N, Liu Y, Siegel J, Krekelberg B. α-tACS Modulates Reward-Dependent Pupil Responses and Corticostriatal Connectivity. Preprint available on \biorxiv{https://doi.org/10.64898/2026.01.30.702963}
 
@@ -334,11 +352,9 @@ Fareri DS, Yang Y†, Ludwig RM†, Wyngaarden JB†, Dwamena D†, Hackett K, G
 
 Popal H, Quarmley M, \textbf{Smith DV}, Jarcho J, Olson IR. The Cerebellum and Striatum in Reward Processing: Caring About Being Right vs. Caring About Reward. Preprint available on \biorxiv{https://doi.org/10.1101/2025.06.04.657253}.
 
-Stanley JM†*, Dwamena D†*, Wyngaarden JB†, Kos M†, Jarcho JM, Fareri DS, \textbf{Smith DV}. Neural and Behavioral Responses to Social Norm Violations Across Trust and Fairness Contexts. Preprint available on \biorxiv{https://doi.org/10.1101/2025.11.20.689349}.
+Stanley JM†*, Dwamena D†*, Wyngaarden JB†, Kos M†, Jarcho JM, Fareri DS, \textbf{Smith DV}. Betrayal and Unfairness Are Linked Through Insula-Valuation Network Dynamics. Preprint available on \biorxiv{https://doi.org/10.1101/2025.11.20.689349}.
 
 Sazhin D†, Helion C, Murty V, \textbf{Smith DV}. Sunk Cost Fallacy Is Associated With Biased Predictions. Preprint available on \psyarxiv{https://doi.org/10.31219/osf.io/2kxmq_v1}.
-
-Shah S†*, Dennison JB†*, Wyngaarden JB†, Clithero JA, \textbf{Smith DV}. Ambiguity Preferences Are Distinct from Beliefs About Risk. Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/wrej8_v2}.
 
 Shen X†, Wang KS, Murty VP, Delgado MR, \textbf{Smith DV}. Differential representations for affective and informative components of reward in the striatum and hippocampus. Preprint available on \biorxiv{https://doi.org/10.1101/2024.09.20.614186}. \materials{https://github.com/KarenShen21/ru-highres} \preregistration{https://aspredicted.org/DKZ_W5Y} \\
 
@@ -346,16 +362,19 @@ Shen X†, Wang KS, Murty VP, Delgado MR, \textbf{Smith DV}. Differential repres
 
 \end{hangparas}
 
-\subsection*{Journal Articles}
+
+\subsection*{Journal Articles Published or in Press}
 
 \begin{hangparas}{.5in}{1}
 
 
-[80] Wang S†, Yang Y†, Sharp CJ†, Fareri DS, Chein J, \textbf{Smith DV} (2026, in press). Striatal Social Reward Sensitivity Predicts Trust-Related Brain Responses Depending on Closeness and Depression. \textit{Biological Psychology}. Preprint available on \biorxiv{https://doi.org/10.64898/2026.03.27.714332}.
+[81] Shah FA†*, Dennison JB†*, Wyngaarden JB III†, Clithero JA, \textbf{Smith DV} (in press). Ambiguity Preferences Are Distinct From Beliefs About Risk. \textit{Memory \& Cognition}. Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/wrej8_v2}.
 
-[79] Ruiz M, Stasiak JE, Sokol-Hessner P, \textbf{Smith DV}, Fareri DS (2026, in press). Social Cognitive Functioning Relates to Willingness to Pay for Social Experiences. \textit{Scientific Reports}. Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/76qfx_v1}.
+[80] Wang S†, Yang Y†, Sharp CJ†, Fareri D, Chein J, \textbf{Smith DV} (2026). Striatal Social Reward Sensitivity Predicts Trust-Related Brain Responses Depending on Closeness and Depression. \textit{Biological Psychology}, 210, 109381. \doi{https://doi.org/10.1016/j.biopsycho.2026.109381}
 
-[78] Dejoie JM, Ruiz M, Sokol-Hessner P, Gallardo S, \textbf{Smith DV}, Fareri DS (2026, in press). The Price of Rejection: How Social Feedback Influences Spending on Social Experiences. \textit{Emotion}. Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/jpf7e_v1}.
+[79] Ruiz M, Stasiak JE, Sokol-Hessner P, \textbf{Smith DV}, Fareri DS (2026). Social Cognitive Functioning Relates to Willingness to Pay for Social Experiences. \textit{Scientific Reports}. \doi{https://doi.org/10.1038/s41598-026-69935-z} Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/76qfx_v1}.
+
+[78] Dejoie JM, Ruiz M, Gallardo S, Sokol-Hessner P, \textbf{Smith DV}, Fareri DS (2026). The Price of Rejection: How Social Feedback Influences Spending on Social Experiences. \textit{Emotion}. Advance online publication. \doi{https://doi.org/10.1037/emo0001744} Preprint available on \psyarxiv{https://doi.org/10.31234/osf.io/jpf7e_v1}.
 
 [77] \textbf{Smith DV}, Fareri DS, Dobryakova E (2026). Contributions of default mode network to subjective valuation and maladaptive decision making. \textit{Current Opinion in Behavioral Sciences}, 69, 101658. \doi{https://doi.org/10.1016/j.cobeha.2026.101658}
 
@@ -521,11 +540,11 @@ Shen X†, Wang KS, Murty VP, Delgado MR, \textbf{Smith DV}. Differential repres
 \begin{hangparas}{.5in}{1}
 
 
-[6] \textbf{Smith DV} and Huettel SA (2026, forthcoming). Functional MRI (fMRI). In G. Tranter and D. Le Pevelen (Eds.) \textit{Encyclopedia of Spectroscopy and Spectrometry}, 4th edition.
+[6] \textbf{Smith DV} and Huettel SA (in press). Magnetic resonance: Functional MRI. In G. Tranter and D. Le Pevelen (Eds.), \textit{Encyclopedia of Spectroscopy and Spectrometry} (4th ed.). Elsevier. \doi{https://doi.org/10.1016/B978-0-443-29823-3.00006-8}
 
-[5]  \textbf{Smith DV}, Lockwood P, Fareri DS (Eds.). (2026). \textit{Neuroeconomics: Core Topics and Current Directions}. Springer Nature. \doi{https://doi.org/10.1007/978-3-032-02925-6}
+[5] \textbf{Smith DV}, Lockwood PL, Fareri DS (Eds.). (2026). \textit{Neuroeconomics: Core Topics and Current Directions}. Springer Nature. \doi{https://doi.org/10.1007/978-3-032-02925-6}
 
-[4] Wyngaarden J, Giovannetti T, Krekelberg B, \textbf{Smith DV} (2026). Maladaptive decision making in older adults: Confirmation bias and financial exploitation. In D. V. Smith, P. Lockwood, D. S. Fareri (Eds.), \textit{Neuroeconomics: Core Topics and Current Directions}. Springer Nature. \doi{https://doi.org/10.1007/978-3-032-02925-6_30}
+[4] Wyngaarden J, Giovannetti T, Krekelberg B, \textbf{Smith DV} (2026). Maladaptive decision making in older adults: Confirmation bias and financial exploitation. In D. V. Smith, P. L. Lockwood, D. S. Fareri (Eds.), \textit{Neuroeconomics: Core Topics and Current Directions}. Springer Nature. \doi{https://doi.org/10.1007/978-3-032-02925-6_30}
 
 [3] Ludwig RM† \& \textbf{Smith DV} (2023). Financial Fraud among Older Americans: Evidence and Implications. \textit{Temple University Public Policy Lab, Policy Brief}, 20, 1-5. \doi{https://doi.org/10.31234/osf.io/9f8ha}
 
@@ -536,9 +555,32 @@ Shen X†, Wang KS, Murty VP, Delgado MR, \textbf{Smith DV}. Differential repres
 \end{hangparas}
 
 
+\subsubsection*{Coauthored introductions in \textit{Neuroeconomics}}
+\begin{hangparas}{.5in}{1}
+
+\textbf{Smith DV}, Lockwood PL, Fareri DS (2026). Foundations of Neuroeconomics: History and Methods, pp. 1--3.
+
+Lockwood PL, Fareri DS, \textbf{Smith DV} (2026). Valuation, Learning, Risk, and Uncertainty, pp. 121--123.
+
+Fareri DS, Lockwood PL, \textbf{Smith DV} (2026). Temporal Discounting, Effort-Based Choice, and Self-Control, pp. 235--237.
+
+Fareri DS, \textbf{Smith DV}, Lockwood PL (2026). Modulators of Decision-Making: Emotion and Social Context, pp. 329--332.
+
+Lockwood PL, \textbf{Smith DV}, Fareri DS (2026). Social Preferences and Social Decision-Making, pp. 423--425.
+
+\textbf{Smith DV}, Fareri DS, Lockwood PL (2026). Individual Differences in Neuroeconomics: Age, Sex and Gender, and Clinical Variation, pp. 503--506.
+
+\textbf{Smith DV}, Lockwood PL, Fareri DS (2026). From Neural Data to Societal Impact: Applications of Neuroeconomics, pp. 629--631. \\
+
+\end{hangparas}
+
 %\vspace{.4cm}
 \section*{Invited Talks and Symposia}
 \begin{hangparas}{.5in}{1}
+
+\years{2026} Social Decision Making in the Aging Brain. Laureate Institute for Brain Research, Tulsa, OK.
+
+\years{2026} The Aging Brain in Context: Social Decisions and Financial Vulnerability. University of South Carolina, Columbia, SC.
 
 \years{2026} Social and Economic Decision Making in the Aging Brain: Implications for Financial Vulnerability? Northwestern University.
 
@@ -591,15 +633,16 @@ Shen X†, Wang KS, Murty VP, Delgado MR, \textbf{Smith DV}. Differential repres
 \section*{Service and Professional Activities}
 
 \subsection*{Journal Reviewing and Editorial Roles}
+\years{Jan 2027}Incoming Senior Editor, Social Psychology, \textit{Collabra: Psychology}. \\
 \years{2026-present}Editorial Board, \textit{Journal of Psychiatry and Brain Sciences}. \\
 \years{2026-present}Editorial Board, \textit{Neuroscience Insights}. \\
-\years{2022-present}Associate Editor, \textit{Collabra: Psychology}. \\
+\years{2023-2026}Associate Editor, Social Psychology, \textit{Collabra: Psychology}. \\
 \years{2018-2023}Academic Editor, \textit{PLoS ONE}. \\
 \years{2015-2017}Review Editor, \textit{Frontiers in Psychology}, section Decision Neuroscience. \\
 \years{2015-2017}Review Editor, \textit{Frontiers in Neuroscience}, section Decision Neuroscience. \\
 
 
-Ad Hoc Reviewer for 110 journals:
+Ad Hoc Reviewer for 112 journals:
 \begin{multicols}{2}
 \begin{itemize}[noitemsep]
 \itshape
@@ -609,6 +652,7 @@ Ad Hoc Reviewer for 110 journals:
 \item Addiction
 \item Advanced Science
 \item Advances in Methods and Practices in Psychological Science
+\item Aging \& Mental Health
 \item AIMS Neuroscience
 \item Annals of General Psychiatry
 \item Annals of the New York Academy of Sciences
@@ -620,6 +664,7 @@ Ad Hoc Reviewer for 110 journals:
 \item Brain
 \item Brain and Behavior
 \item Brain and Cognition
+\item Brain and Environment
 \item Brain Communications
 \item Brain Imaging and Behavior
 \item Brain Structure and Function
@@ -723,6 +768,7 @@ Awards on \textit{Publons}: Top Reviewers for Neuroscience \& Behavior (2018); T
 
 
 \subsection*{Ad Hoc Grant Reviewing}
+\years{2026} National Institutes of Health, Substance Use Disorder Panel (ZRG1 CCTD-R 57 R). \\
 \years{2026} Natural Sciences and Engineering Research Council of Canada. \\
 \years{2025} National Institutes of Health, Fellowships (ZRG1 F16-S (20) L). \\
 \years{2025} National Institute on Drug Abuse, Special Emphasis Panel (ZDA1 SAI-N (M2) R). [canceled] \\
@@ -802,17 +848,17 @@ Leadership and Committee Work: \\ [.1cm]
 
 [\underline{U}ndergraduate, \underline{G}raduate; \underline{S}pring, \underline{F}all; *original course]  \\
 
-Instructor, \textit{Critical Thinking in Psychology} [U], Temple University: 2026F
+Instructor, \textit{Critical Thinking in Psychology} (PSY 1004) [U], Temple University: 2026F
 
-Instructor, \textit{Topical Seminar in Cognitive Psychology} [G], Temple University: 2026S\footnote{Topic: ``Neuroimaging Methods \& Analysis"}
+Instructor, \textit{Topical Seminar in Cognitive Psychology} (PSY 8310) [G], Temple University: 2026S\footnote{Topic: ``Neuroimaging Methods \& Analysis"}
 
-Instructor, \textit{Advanced Statistics} [G], Temple University: 2023S, 2024S, 2025S, 2026S
+Instructor, \textit{Advanced Statistics} (PSY 5003) [G], Temple University: 2023S, 2024S, 2025S, 2026S
 
-Instructor, \textit{Topical Seminar in Neuroscience} [G], Temple University: 2022S\footnote{Topic: ``Neuroimaging Methods \& Analysis"}
+Instructor, \textit{Topical Seminar in Neuroscience} (NSCI 8010) [G], Temple University: 2022S\footnote{Topic: ``Neuroimaging Methods \& Analysis"}
 
-Instructor, \textit{Current Topics in Neuroscience} [U], Temple University: 2019F\footnote{Cross-listed with \textit{Topics in Psychology}; Topic: ``Neuroimaging: From Image to Inference"}, 2025S\footnote{Topic: ``Neuroimaging: from image formation to statistical inference"}
+Instructor, \textit{Current Topics in Neuroscience} (NSCI 3000) [U], Temple University: 2019F, 2025S. Developed the neuroimaging seminar into PSY/NSCI 3024, \textit{Neuroimaging: From Image Formation to Statistical Inference}. Student teams analyzed a functional MRI dataset and presented their findings.
 
-Instructor, \textit{Decision Neuroscience}* [U], Temple University: 2019S, 2021S, 2023F, 2024F
+Instructor, \textit{Decision Neuroscience}* (PSY/NSCI 3008) [U], Temple University: 2019S, 2021S, 2023F, 2024F. Students lead discussions of primary research and evaluate news coverage against the original study.
 
 Instructor, \textit{Foundations of Sensation and Perception} [U], Temple University: 2018F, 2020S, 2021S, 2021F, 2022S
 
@@ -848,19 +894,21 @@ Postdoctoral Fellows, as primary or co-primary mentor: \\  [.1cm]
 
 
 Graduate students, as primary or co-primary mentor: \\  [.1cm]
+\> Riccardo Ferrero (2026--present), master's student, expected 2028. \\
 \> Rebecca Reyes (2026-present), Master's in Neuroscience, expected 2027 \\ 
 \> Katie Rodman (2025-present), Master's in Neuroscience, expected 2027 \\ 
 \> Farhad Shah (2025-2026), Master's in Neuroscience. \\ 
 \> Jamie-Nicole Luistro  (2025-2026), Master's in Psychology. \\ 
-\> Maraimi Sakhiashvili (2025-2026), Master's in Neuroscience, \\ 
+\> Mariami Sakhiashvili (2025-2026), Master's in Neuroscience, \\ 
 \> \> Research Coordinator at UPenn. \\ 
 \> Derrick Dwamena (2024-present), Ph.D. in Psychology (CNS), expected 2029 \\ 
 \> Shenghan Wang (2024-present, co-mentored with Chein), Ph.D. in Psychology (CNS), expected 2029 \\ 
-\> Melanie Kos (2023-present, co-mentored with Helion), Ph.D. in Psychology (CNS), expected 2028 \\ 
+\> Melanie Kos (2023--2026), doctoral student in Psychology (CNS), co-mentored with Helion. \\ 
 \> Tia Tropea (2023-2024), Master's in Psychology, \\ 
 \> \> PhD Student at Drexel. \\ 
-\> James Wyngaarden (2020-present), Ph.D. in Psychology (Social), expected 2026 \\
-\> Yi (Jen) Yang (2020-present), Ph.D. in Psychology (CNS), expected 2026 \\
+\> Dr. James B. Wyngaarden III (2020--2026), Ph.D. in Psychology (Social), \\
+\> \> Postdoctoral Fellow, Icahn School of Medicine at Mount Sinai. \\
+\> Yi (Jen) Yang (2020--2026), doctoral student in Psychology (CNS). \\
 \> Dr. Xinxu (Karen) Shen (2019-2024, co-mentored with Murty), Ph.D. in Psychology (CNS), \\
 \> \> Postdoc at UC-Riverside. \\ 
 \> Dr. Daniel Sazhin (2019-2024), Ph.D. in Psychology (CNS), \\
@@ -873,8 +921,9 @@ Graduate students, as primary or co-primary mentor: \\  [.1cm]
 \> \> Ph.D. student at Dartmouth. \\ [.2cm]
 
 Graduate students (other), as committee member or secondary mentor: \\  [.1cm]
+\> Allan Schneider (2026-present) \\
 \> Linda Hoffman (2026-present, CNS) \\
-\> Nattawat Theeralerttham (2026, Fox School of Business) \\
+\> Nattawat Theeralerttham (2026-present, Fox School of Business) \\
 \> Dr. Allison Langer (2026, CNS) \\
 \> Nicole Lalta (2025-present, Rutgers-Newark University) \\
 \> Dr. Sophia Holmquist (2025-2026, Clinical Psychology) \\
@@ -906,8 +955,10 @@ Graduate students (other), as committee member or secondary mentor: \\  [.1cm]
 Advisor for undergraduate independent study projects, internships, and research assistantships. Also \\
 \> advisor for post-baccalaureate research assistants. Selected examples below: \\  [.1cm]
 
-\> Cooper Sharp (research assistantship, '23-present), \\
-\> Avi Dachs (research assistantship, '23-present), \\
+\> Ryan Gephart (2026--present), post-baccalaureate research assistant. \\
+\> Cooper Sharp (2023--2026), post-baccalaureate research assistant, \\
+\> \> Data Analyst, University of Pittsburgh. \\
+\> Avi Dachs (2023--present), post-baccalaureate research assistant. \\
 \> Ori Zaff (research assistantship, '21-23), \\
 \> \> Research Coordinator at UPenn. \\
 \> Fatima Umar (Temple, '22), Neuroscience, \\
@@ -942,6 +993,8 @@ Prior trainees\footnote{These were individuals who I mentored in neuroimaging an
 Puja Saha, Liberal Arts Undergraduate Research Award, for \textit{Modulating Frontal Brain Activity to Improve Impulse Control in Frequent Gamblers} (Fall 2026).
 
 Ryan Gephart, Liberal Arts Undergraduate Research Award, for \textit{Tracking Changes in Social Reward Sensitivity and Financial Exploitation Risk in Aging} (Spring 2026).
+
+Ryan Gephart, Creative Arts, Research, and Scholarship Research Grant, for \textit{Characterizing age-related differences in responses to social reward and risk for financial exploitation} (Winter 2025--2026).
 
 Arunachalam Lakshmanan, Liberal Arts Undergraduate Research Award, for \textit{Understanding Social Reward and Self-Control in Online Gambling Risk} (Fall 2025).
 
@@ -992,7 +1045,6 @@ Jane Gaisinsky, Liberal Arts Undergraduate Research Award, for \textit{Altering 
 \end{hangparas}
 
 
-
 % RECENT CONFERENCE PRESENTATIONS
 %\vspace{.2cm}
 
@@ -1003,11 +1055,11 @@ Jane Gaisinsky, Liberal Arts Undergraduate Research Award, for \textit{Altering 
 \subsection*{2026}
 \begin{hangparas}{.5in}{1}
 
-Sakiashvili M, Sharp CJ, Lakshmanan A, Fareri D, \textbf{Smith DV} (2026). Social Connection in Problem Gambling: Loneliness, Reward Sensitivity, and Neural Responses to Trust Reciprocation. Poster presented at the Society of Biological Psychiatry Conference, New York, NY, USA.
+Sakhiashvili M, Sharp CJ, Lakshmanan A, Fareri D, \textbf{Smith DV} (2026). Social Connection in Problem Gambling: Loneliness, Reward Sensitivity, and Neural Responses to Trust Reciprocation. Poster presented at the Society of Biological Psychiatry Conference, New York, NY, USA.
 
-Stanley JM, Sazhin D, Giovannetti T, Fareri D, \textbf{Smith DV} (2026). Financial exploitation vulnerability is reflected in divergent prefrontal responses to social unfairness. Poster to be presented at the Society for Neuroeconomics conference, Pasadena, CA, USA.
+Stanley JM, Sazhin D, Giovannetti T, Fareri D, \textbf{Smith DV} (2026). Financial exploitation vulnerability is reflected in divergent prefrontal responses to social unfairness. Poster, Society for Neuroeconomics conference, Pasadena, CA, USA.
 
-Dwamena D, Sharp C, Venkatraman V, \textbf{Smith DV} (2026). Neural and behavioral responses to gambling-related advertisements. Poster to be presented at the annual meeting of the Society for Neuroeconomics, Pasadena, CA, USA.
+Dwamena D, Sharp C, Venkatraman V, \textbf{Smith DV} (2026). Neural and behavioral responses to gambling-related advertisements. Poster, annual meeting of the Society for Neuroeconomics, Pasadena, CA, USA.
 
 Luistro J-N, Kos M, Sharp CJ, Rodman K, Giovannetti T, Mennis J, Olson IR, Jarcho J, Helion C, \textbf{Smith DV} (2026). Association of white matter hyperintensities with sensitivity to social reward. Poster presented at the Association for Psychological Science conference, Barcelona, Spain.
 
@@ -1263,8 +1315,29 @@ Hakimi S, Clithero JA, Mullette-Gillman OA, \textbf{Smith DV}, McLaurin E, Taren
 
 
 
-\vspace{.5cm}
-Please contact me directly for conference presentations prior to 2016. 
+\subsection*{2015}
+\enlargethispage{2\baselineskip}
+\begin{hangparas}{.5in}{1}
+
+Li R, \textbf{Smith DV}, Clithero JA, Venkatraman V, Carter RM, Huettel SA (December, 2015). Revisiting the dual-systems model of choice using fMRI: Cognitive engagement and disengagement explain biases in gain/loss framing. Oral paper (by R Li), De Nederlandse Vereniging voor Psychonomie (The Dutch Association for Psychonomics) Winter Conference.
+
+\textbf{Smith DV}, Wang KS, Delgado MR (October, 2015). The Striatum Multiplexes Distinct Reward Signals. Poster presented at the 45th meeting of the Society for Neuroscience. Chicago, IL, USA.
+
+Cho C, \textbf{Smith DV}, Delgado MR (October, 2015). Individual Differences in Reward Sensitivity Modulate Ventrolateral Prefrontal Cortex Responses to Choice. Poster presented at the 45th meeting of the Society for Neuroscience. Chicago, IL, USA.
+
+\textbf{Smith DV}, Wang KS, Delgado MR (September, 2015). The Striatum Multiplexes Distinct Reward Signals. Poster presented at the 13th meeting of the Society for Neuroeconomics. Miami, FL, USA.
+
+Utevsky AV, \textbf{Smith DV}, Young JS, Huettel SA (June, 2015). Executive Control and Default-Mode Network Connectivity Reflect Effect of Prior Stimulus on Behavior. Poster presented at the 21st meeting of the Organization for Human Brain Mapping. Honolulu, HI, USA.
+
+\textbf{Smith DV}, Clithero JA, Delgado MR, Huettel SA (June, 2015). Parsing Reward: Spatiotemporal Analysis Reveals Distinct Striatal Responses to Reward. Poster/talk presented at the 21st meeting of the Organization for Human Brain Mapping. Honolulu, HI, USA.
+
+Wang KS, \textbf{Smith DV}, Delgado MR (April, 2015). Parsing Affective and Informative Reward Properties in the Striatum: a High-Resolution fMRI Investigation. Poster presented at the 8th meeting of the Social \& Affective Neuroscience Society. Boston, MA, USA.
+
+Lewis AH, \textbf{Smith DV}, Manglani H, Delgado MR (April, 2015). Neural Activation and Functional Connectivity During Extinction Learning with Appetitive and Aversive Conditioned Stimuli. Poster presented at the 8th meeting of the Social \& Affective Neuroscience Society. Boston, MA, USA.
+
+\textbf{Smith DV}, Wang KS, Rigney AE, Delgado MR (March, 2015). Distinct Reward Properties are Encoded via Interactions between Nucleus Accumbens and Temporal Parietal Junction. Poster presented at the 1st meeting of the Scientific Research Network on Decision Neuroscience \& Aging. Miami, FL, USA.
+
+\end{hangparas} 
 
 
 
@@ -1274,11 +1347,10 @@ Please contact me directly for conference presentations prior to 2016.
 %\hrulefill
 
 \begin{center}
-{\scriptsize  Last updated: \today\- •\-
+{\scriptsize  Last updated: \cvdate\- •\-
 % ---- PLEASE LEAVE THIS BACKLINK FOR ATTRIBUTION AS PER CC-LICENSE
-Typeset in \href{http://nitens.org/taraborelli/cvtex}{\XeTeX} •\- Source code on \href{https://github.com/DVSneuro/my-cv}{GitHub}\\
-% ---- FILL IN THE FULL URL TO YOUR CV HERE
-\href{https://github.com/DVSneuro/my-cv/blob/master/smith\_cv.pdf}{https://liberalarts.temple.edu/sites/liberalarts/files/SmithDV\_vita.pdf}}
+Typeset in \href{http://nitens.org/taraborelli/cvtex}{\XeTeX}
+}
 \end{center}
 
 \end{document}
